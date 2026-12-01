@@ -1,0 +1,11 @@
+url_path,views_total,views_unique
+/LCA-ActivityBrowser/activity-browser,356,227
+/LCA-ActivityBrowser/activity-browser/releases,100,46
+/LCA-ActivityBrowser/activity-browser/wiki,61,36
+/LCA-ActivityBrowser/activity-browser/issues,45,20
+/LCA-ActivityBrowser/activity-browser/actions,41,3
+/LCA-ActivityBrowser/activity-browser/pulls,38,7
+/LCA-ActivityBrowser/activity-browser/actions/workflows/build-executable.yml,25,2
+/LCA-ActivityBrowser/activity-browser/releases/tag/3.0.2-stand-alone,21,11
+/LCA-ActivityBrowser/activity-browser/discussions,19,8
+/LCA-ActivityBrowser/activity-browser/actions/workflows/release-standalone.yml,16,1
