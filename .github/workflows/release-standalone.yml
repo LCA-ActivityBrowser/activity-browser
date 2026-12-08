@@ -83,30 +83,21 @@ jobs:
 
       - name: Prepare versioned assets
         shell: bash
+        env:
+          DISPLAY_VER: ${{ steps.ver.outputs.display }}
         run: |
           set -euo pipefail
           mkdir -p release-assets
-          shopt -s nullglob
-
-          win=(artifacts/*-windows-x64-setup.exe)
-          mac=(artifacts/*-macos-arm64.dmg)
-          linux=(artifacts/*-linux-x86_64.AppImage)
-          deps=(artifacts/*-dependencies.txt)
-
-          if [[ ${#win[@]} -ne 1 || ${#mac[@]} -ne 1 || ${#linux[@]} -ne 1 ]]; then
-            echo "Expected one installer per platform; found:" >&2
-            find artifacts -type f -print >&2
-            exit 1
-          fi
-
-          DISPLAY_VER="${{ steps.ver.outputs.display }}"
-
-          cp -f "${win[0]}" "release-assets/ActivityBrowser-${DISPLAY_VER}-windows-x64-setup.exe"
-          cp -f "${mac[0]}" "release-assets/ActivityBrowser-${DISPLAY_VER}-macos-arm64.dmg"
-          cp -f "${linux[0]}" "release-assets/ActivityBrowser-${DISPLAY_VER}-linux-x86_64.AppImage"
-
-          for f in "${deps[@]}"; do
-            cp -f "$f" "release-assets/$(basename "$f")"
+          prefix="ActivityBrowser-${DISPLAY_VER}"
+          for suffix in windows-x64-setup.exe macos-arm64.dmg linux-x86_64.AppImage \
+                        {windows-x64,macos-arm64,linux-x86_64}-dependencies.txt; do
+            asset="artifacts/${prefix}-${suffix}"
+            if [[ ! -f "$asset" ]]; then
+              echo "Missing $asset. Select a build stamped ${DISPLAY_VER}." >&2
+              find artifacts -type f -print >&2
+              exit 1
+            fi
+            cp "$asset" release-assets/
           done
 
           ls -la release-assets

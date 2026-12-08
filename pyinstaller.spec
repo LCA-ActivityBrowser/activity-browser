@@ -233,15 +233,21 @@ coll = COLLECT(
 )
 
 if sys.platform == "darwin":
+    from importlib.metadata import version
+
+    from packaging.version import Version
+
+    # macOS uses the numeric release components, including for Python prereleases.
+    bundle_version = Version(version("activity-browser")).base_version
     app = BUNDLE(
         coll,
         name="Activity Browser.app",
         icon=str(icon_png) if icon_png.exists() else None,
         bundle_identifier="org.activity-browser.ActivityBrowser",
+        version=bundle_version,
         info_plist={
             "CFBundleName": "Activity Browser",
             "CFBundleDisplayName": "Activity Browser",
-            "CFBundleShortVersionString": "3.0.0",
             "NSHighResolutionCapable": True,
             # Belt-and-suspenders if console is ever flipped back to True.
             "LSBackgroundOnly": False,
