@@ -37,7 +37,7 @@ feature → PR into dev → (later) PR: dev → main
 1. **Build Executable** runs automatically on PRs into **`main`**. For an ad-hoc build (e.g. before a stand-alone cut), Actions → **Build Executable** → **Run workflow** and pick branch **`dev`**.
 2. When you want public downloads: Actions → **Release Stand-alone** → **Run workflow**.
    - Branch dropdown: choose **`dev`** (not `main`) so GitHub uses the full workflow.
-   - Optional: paste a Build Executable run ID; otherwise uses the latest success on `dev`.
+   - Optional: paste a Build Executable run ID; otherwise uses the latest success on `dev`. The selected run must have built all three installers and dependency manifests with the requested release version. If PyPI has advanced since the build, select the matching `ab_version` or rebuild for the new version.
 3. That creates an immutable Release tagged `{PyPI}-stand-alone` with versioned installer assets.
    Docs and the in-app updater point users at the [Releases](https://github.com/LCA-ActivityBrowser/activity-browser/releases) page (newest `*-stand-alone` tag). See ADR-0015.
 
